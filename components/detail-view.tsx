@@ -109,6 +109,16 @@ export function DetailView({ city, onBack, isCelsius }: DetailViewProps) {
   const temp = isCelsius ? Math.round(city.current.tempC) : Math.round(city.current.tempF)
   const unit = isCelsius ? "°C" : "°F"
 
+  const convertTemp = (celsius: number): number => {
+    return Math.round((celsius * 9) / 5 + 32)
+  }
+
+  const convertedForecast = fiveDayForecast.map((forecast) => ({
+    ...forecast,
+    highTemp: isCelsius ? forecast.highTemp : convertTemp(forecast.highTemp),
+    lowTemp: isCelsius ? forecast.lowTemp : convertTemp(forecast.lowTemp),
+  }))
+
   return (
     <div>
       {/* Header */}
@@ -209,7 +219,7 @@ export function DetailView({ city, onBack, isCelsius }: DetailViewProps) {
       <div className="rounded-2xl bg-card border border-border/50 p-6">
         <h3 className="text-lg font-semibold text-foreground mb-6">5-Day Forecast</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {fiveDayForecast.map((forecast, i) => (
+          {convertedForecast.map((forecast, i) => (
             <div
               key={i}
               className="rounded-xl bg-gradient-to-br from-primary/5 to-accent/5 border border-border/50 p-5 hover:shadow-md transition-shadow flex flex-col"

@@ -36,14 +36,7 @@ export function SettingsPanel({ isCelsius, theme, onSave, onClose }: SettingsPan
             <label className="block text-sm font-medium text-foreground mb-3">Temperature Unit</label>
             <div className="flex gap-3">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="radio"
-                  id="temp-unit"
-                  name="temp-unit"
-                  value="celsius"
-                  defaultChecked={isCelsius}
-                  className="w-4 h-4"
-                />
+                <input type="radio" name="temp-unit" value="celsius" defaultChecked={isCelsius} className="w-4 h-4" />
                 <span className="text-sm text-foreground">Celsius (°C)</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
