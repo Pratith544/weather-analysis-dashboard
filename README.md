@@ -74,41 +74,6 @@ The dashboard uses WeatherAPI.com for weather data. To integrate:
 2. Get your API key from the dashboard
 3. Add it to your environment variables as shown above
 
-### Mock Data
-
-During development, the app uses mock data. To switch to real API calls:
-
-1. Update `lib/weather-api.ts` to call the actual WeatherAPI.com endpoints
-2. Update `lib/api-client.ts` with your API configuration
-3. Test with the real API in development
-
-## Project Structure
-
-\`\`\`
-├── app/
-│   ├── page.tsx              # Home page
-│   ├── layout.tsx            # Root layout
-│   └── globals.css           # Global styles & theme
-├── components/
-│   ├── dashboard.tsx         # Main dashboard
-│   ├── city-card.tsx         # City weather card
-│   ├── detail-view.tsx       # Detailed weather view
-│   ├── search-bar.tsx        # City search component
-│   ├── settings-panel.tsx    # User settings
-│   ├── forecast-card.tsx     # Forecast display
-│   ├── hourly-chart.tsx      # Hourly temperature chart
-│   ├── air-quality-indicator.tsx # Air quality display
-│   ├── favorites-list.tsx    # Favorite cities list
-│   └── loading-skeleton.tsx  # Loading states
-├── lib/
-│   ├── weather-api.ts        # Weather API utilities
-│   ├── api-client.ts         # API client with retry logic
-│   ├── cache.ts              # Caching utility
-│   ├── storage.ts            # localStorage utilities
-│   └── utils.ts              # Common utilities
-└── public/                   # Static assets
-\`\`\`
-
 ## Features in Detail
 
 ### Real-time Weather Updates
@@ -123,27 +88,10 @@ Search cities using WeatherAPI's autocomplete with 300ms debouncing. Results inc
 
 Save your favorite cities with a single click. Favorites are persisted to localStorage and synced to the cloud for authenticated users (when authentication is added).
 
-### Responsive Design
-
-- **Mobile**: Optimized card layout with touch-friendly controls
-- **Tablet**: 2-column grid with enhanced spacing
-- **Desktop**: 3-column grid with hover effects and tooltips
-
 ### Dark Mode
 
 Automatic dark mode detection based on system preferences. Users can manually override in settings with smooth theme transitions.
 
-## Customization
-
-### Theme Colors
-
-Edit `app/globals.css` to customize the color scheme. The theme uses CSS variables for consistency:
-
-\`\`\`css
---primary: oklch(0.52 0.18 258);      /* Sky Blue */
---secondary: oklch(0.72 0.16 39);     /* Warm Orange */
---accent: oklch(0.60 0.22 200);       /* Vivid Teal */
-\`\`\`
 
 ### Refresh Interval
 
@@ -173,26 +121,7 @@ Users can configure the refresh interval in settings (default: 60 seconds). The 
 
 ## Deployment
 
-### Vercel (Recommended)
-
-\`\`\`bash
-vercel deploy
-\`\`\`
-
-### Docker
-
-\`\`\`bash
-docker build -t weather-dashboard .
-docker run -p 3000:3000 weather-dashboard
-\`\`\`
-
-### Environment Variables for Production
-
-\`\`\`env
-NEXT_PUBLIC_WEATHER_API_KEY=your_production_key
-NEXT_PUBLIC_WEATHER_API_URL=https://api.weatherapi.com/v1
-NODE_ENV=production
-\`\`\`
+### Vercel - https://weather-analysis--dashboard.vercel.app/
 
 ## Error Handling
 
@@ -203,24 +132,10 @@ The app implements comprehensive error handling:
 - **User Errors**: Clear error messages and recovery options
 - **Offline Mode**: Displays cached data when offline
 
-## Future Enhancements
-
-- Google OAuth authentication with cloud sync
-- Weather alerts and notifications
-- Historical weather data and trends
-- Weather-based recommendations
-- Integration with calendar for trip planning
-- Severe weather warnings
-- Extended forecast (15+ days)
-- Satellite imagery integration
 
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-MIT License - see LICENSE file for details
 
 ## Support
 
