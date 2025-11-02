@@ -11,7 +11,8 @@ interface SettingsPanelProps {
 
 export function SettingsPanel({ isCelsius, theme, onSave, onClose }: SettingsPanelProps) {
   const handleSave = () => {
-    const tempUnit = (document.getElementById("temp-unit") as HTMLSelectElement)?.value === "celsius"
+    const selectedTempUnit = document.querySelector('input[name="temp-unit"]:checked') as HTMLInputElement
+    const tempUnit = selectedTempUnit?.value === "celsius"
     const selectedTheme = (document.getElementById("theme") as HTMLSelectElement)?.value as "light" | "dark"
 
     onSave({
